@@ -1,0 +1,97 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS // PROTOCOL</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Animated Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">NEXUS<span class="accent">//</span>PROTOCOL</div>
+        <div class="nav-status">
+            <span class="status-dot"></span> SYSTEM ONLINE
+        </div>
+    </nav>
+
+    <!-- Landing Overlay (Dashboard Selection) -->
+    <div id="landing-overlay" class="landing-overlay">
+        <div class="landing-content">
+            <h1 class="glitch" data-text="SELECT DATABASE">SELECT DATABASE</h1>
+            <p class="subtitle">Initialize your intelligence feed.</p>
+            <div class="dashboard-selectors">
+                <div class="selector-card finance" onclick="selectDashboard('finance')">
+                    <div class="icon">📈</div>
+                    <h3>FINANCE</h3>
+                    <p>Markets • Crypto • Macro</p>
+                </div>
+                <div class="selector-card geo" onclick="selectDashboard('geopolitics')">
+                    <div class="icon">🌍</div>
+                    <h3>GEOPOLITICS</h3>
+                    <p>State • Conflict • Policy</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-container hidden" id="main-dashboard">
+        
+        <header class="dash-header">
+            <button onclick="goHome()" class="back-btn">← TERMINATE SESSION</button>
+            <h2 id="dash-title">FINANCE DATABASE</h2>
+        </header>
+
+        <div class="content-grid">
+            <div class="feed-panel">
+                <div class="panel-header">
+                    <span class="blink">●</span> LIVE FEED
+                </div>
+                <div id="post-feed" class="post-feed">
+                    <!-- Posts injected via JS -->
+                </div>
+            </div>
+
+            <aside class="info-panel">
+                <div class="widget">
+                    <h4>SYSTEM STATUS</h4>
+                    <div class="stat-bar"><div class="fill" style="width: 85%"></div></div>
+                    <small>OPTIMAL</small>
+                </div>
+                <div class="widget">
+                    <h4>ENCRYPTION</h4>
+                    <div class="stat-bar"><div class="fill" style="width: 100%"></div></div>
+                    <small>ACTIVE (AES-256)</small>
+                </div>
+                <div class="widget disclaimer-box">
+                    <h4>DISCLAIMER</h4>
+                    <p>For informational purposes only. Not financial advice.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Single Post View -->
+    <article id="post-viewer" class="post-viewer hidden">
+        <div class="viewer-content">
+            <button onclick="closePost()" class="close-btn">✕ CLOSE</button>
+            <div class="post-meta-row">
+                <span class="tag" id="viewer-tag">FINANCE</span>
+                <span class="date" id="viewer-date">2023.10.24</span>
+            </div>
+            <h1 id="viewer-title">Title</h1>
+            <div id="viewer-body" class="viewer-body"></div>
+        </div>
+    </article>
+
+    <script src="script.js"></script>
+</body>
+</html>
